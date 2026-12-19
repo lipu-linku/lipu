@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
 	import { Tooltip as TooltipPrimitive } from "bits-ui";
+
+	import { cn } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

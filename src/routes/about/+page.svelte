@@ -1,17 +1,18 @@
 <script lang="ts">
-	import {
-		Accordion,
-		AccordionContent,
-		AccordionItem,
-		AccordionTrigger,
-	} from "$lib/components/ui/accordion";
-	import { Button } from "$lib/components/ui/button";
 	import WebIcon from "~icons/lucide/globe";
 	import LanguagesIcon from "~icons/lucide/languages";
 	import SurveyIcon from "~icons/lucide/list-checks";
 	import TableIcon from "~icons/lucide/table-2";
 	import RobotIcon from "~icons/mdi/robot-excited";
 	import DiscordIcon from "~icons/simple-icons/discord";
+
+	import {
+		Accordion,
+		AccordionContent,
+		AccordionItem,
+		AccordionTrigger,
+	} from "#lib/components/ui/accordion/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
 
 	let openAccordion = $state<string>();
 </script>

@@ -1,6 +1,7 @@
 import { resolve } from "$app/paths";
-import { getWord } from "$lib/remote/words.remote";
 import { redirect } from "@sveltejs/kit";
+
+import { getWord } from "#lib/remote/words.remote.ts";
 
 import type { PageServerLoad } from "./$types";
 

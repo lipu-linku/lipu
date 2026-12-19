@@ -1,6 +1,7 @@
-import { getWords } from "$lib/remote/words.remote";
-import { searchWords } from "$lib/search.svelte";
 import { json } from "@sveltejs/kit";
+
+import { getWords } from "#lib/remote/words.remote.ts";
+import { searchWords } from "#lib/search.svelte.ts";
 
 import type { RequestHandler } from "./$types";
 

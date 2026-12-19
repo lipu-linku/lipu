@@ -1,6 +1,7 @@
-import { categories, sortingDirection, sortingMethod } from "$lib/state.svelte";
 import type { Word } from "@kulupu-linku/sona";
 import MiniSearch from "minisearch";
+
+import { categories, sortingDirection, sortingMethod } from "#lib/state.svelte.ts";
 
 // adapted directly from jan Tani's excellent nimi.li project with their permission:
 // https://github.com/cubedhuang/sona-nimi/blob/master/src/routes/(words)/%2Bpage.svelte

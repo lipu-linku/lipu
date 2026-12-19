@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button";
 	import type { WordAudio } from "@kulupu-linku/sona/v2";
 	import SpeakerIcon from "~icons/lucide/volume-2";
+
+	import { Button } from "#lib/components/ui/button/index.ts";
 
 	interface Props {
 		audio: WordAudio;

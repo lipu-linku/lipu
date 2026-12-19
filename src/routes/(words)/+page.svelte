@@ -1,9 +1,10 @@
 <script lang="ts">
-	import logo from "$lib/assets/icon-light.png?url";
-	import { getWords } from "$lib/remote/words.remote";
-	import { WordSearch } from "$lib/search.svelte";
-	import { displayMethod, queryParamsSchema, useLocale } from "$lib/state.svelte";
 	import { useSearchParams } from "runed/kit";
+
+	import logo from "#lib/assets/icon-light.png?url";
+	import { getWords } from "#lib/remote/words.remote.ts";
+	import { WordSearch } from "#lib/search.svelte.ts";
+	import { displayMethod, queryParamsSchema, useLocale } from "#lib/state.svelte.ts";
 
 	import Entry from "../Entry.svelte";
 

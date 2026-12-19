@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
 	import { Select as SelectPrimitive } from "bits-ui";
+
+	import { cn } from "#lib/utils.ts";
 
 	import { selectTriggerBaseClass, SelectContext, setSelectContext } from "./select-context.svelte";
 

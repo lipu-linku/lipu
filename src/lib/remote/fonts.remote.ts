@@ -1,7 +1,8 @@
 import { getRequestEvent, query } from "$app/server";
-import { entries } from "$lib/utils";
 import { client } from "@kulupu-linku/sona/v2/client";
 import { error } from "@sveltejs/kit";
+
+import { entries } from "#lib/utils.ts";
 
 const openLicenses = ["GPL", "MIT", "OFL", "CC"];
 

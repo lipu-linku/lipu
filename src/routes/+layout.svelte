@@ -1,18 +1,19 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import Navbar from "$lib/components/Navbar.svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { setLocaleContext, LocaleState } from "$lib/state.svelte";
 	import { ModeWatcher } from "mode-watcher";
 	import { onMount } from "svelte";
 	import { outerHeight, scrollY } from "svelte/reactivity/window";
 	import { fly } from "svelte/transition";
 	import { pwaAssetsHead } from "virtual:pwa-assets/head";
 	import { pwaInfo } from "virtual:pwa-info";
-
-	import "../app.css";
 	import { useRegisterSW } from "virtual:pwa-register/svelte";
 	import UpArrowIcon from "~icons/lucide/arrow-up";
+
+	import Navbar from "#lib/components/Navbar.svelte";
+
+	import "../app.css";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { setLocaleContext, LocaleState } from "#lib/state.svelte.ts";
 
 	const { data, children } = $props();
 

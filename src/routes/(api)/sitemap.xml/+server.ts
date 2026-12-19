@@ -1,5 +1,5 @@
-import { getSandbox, getWords } from "$lib/remote/words.remote";
-import { FALLBACK_LOCALE } from "$lib/server/locale";
+import { getSandbox, getWords } from "#lib/remote/words.remote.ts";
+import { FALLBACK_LOCALE } from "#lib/server/locale.ts";
 
 import type { RequestHandler } from "./$types";
 

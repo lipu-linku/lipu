@@ -1,4 +1,4 @@
-import logo from "$lib/assets/icon-light.png?url";
+import logo from "#lib/assets/icon-light.png?url";
 
 import type { RequestHandler } from "./$types";
 

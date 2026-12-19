@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import ChevronRightIcon from "~icons/lucide/chevron-right";
+
+	import { cn } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

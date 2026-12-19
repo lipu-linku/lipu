@@ -15,7 +15,6 @@ export default defineConfig({
 		withPwa(
 			{
 				adapter: adapter(),
-				alias: { $lib: "src/lib" },
 				preprocess: vitePreprocess(),
 				serviceWorker: { register: false },
 				experimental: { remoteFunctions: true },

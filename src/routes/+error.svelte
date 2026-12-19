@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { Button } from "$lib/components/ui/button";
+
+	import { Button } from "#lib/components/ui/button/index.ts";
 </script>
 
 <main class="mx-auto flex min-h-dvh max-w-[33%] flex-col items-center justify-center gap-4">

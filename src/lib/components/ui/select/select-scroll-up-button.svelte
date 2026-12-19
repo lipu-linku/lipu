@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { cn, type WithoutChildrenOrChild } from "$lib/utils";
 	import { Select as SelectPrimitive } from "bits-ui";
 	import ChevronUpIcon from "~icons/lucide/chevron-up";
+
+	import { cn, type WithoutChildrenOrChild } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

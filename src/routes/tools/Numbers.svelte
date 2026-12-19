@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import { Input } from "$lib/components/ui/input";
-	import * as Select from "$lib/components/ui/select";
-	import { copy } from "$lib/utils";
 	import { PersistedState } from "runed";
 	import CopyIcon from "~icons/lucide/copy";
 	import InfoIcon from "~icons/lucide/info";
+
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import { copy } from "#lib/utils.ts";
 
 	type ConverterResult =
 		| {

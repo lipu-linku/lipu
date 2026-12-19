@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { cn, type WithoutChild } from "$lib/utils";
 	import { Select as SelectPrimitive } from "bits-ui";
 	import CheckIcon from "~icons/lucide/check";
+
+	import { cn, type WithoutChild } from "#lib/utils.ts";
 
 	import { useSelectContext } from "./select-context.svelte";
 

@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import * as Select from "$lib/components/ui/select";
 	import { PersistedState } from "runed";
 	import InfoIcon from "~icons/lucide/info";
+
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Select from "#lib/components/ui/select/index.ts";
 
 	const elementOptions = {
 		"1": "1 element",

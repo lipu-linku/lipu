@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button";
-	import { ucsur_map } from "$lib/ucsur";
 	import { slide } from "svelte/transition";
+
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { ucsur_map } from "#lib/ucsur.ts";
 
 	type Props = {
 		value: string;

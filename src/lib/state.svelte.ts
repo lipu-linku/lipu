@@ -1,8 +1,9 @@
-import { fromEntries, keys } from "$lib/utils";
 import type { UsageCategory } from "@kulupu-linku/sona/v2/utils";
 import { PersistedState } from "runed";
 import { createSearchParamsSchema } from "runed/kit";
 import { createContext } from "svelte";
+
+import { fromEntries, keys } from "#lib/utils.ts";
 
 export class LocaleState {
 	current = $state("en");

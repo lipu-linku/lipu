@@ -1,7 +1,4 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import { fontSentence } from "$lib/state.svelte";
 	import type { Font } from "@kulupu-linku/sona/v2";
 	import { useIntersectionObserver } from "runed";
 	import { onDestroy } from "svelte";
@@ -9,6 +6,10 @@
 	import DownloadIcon from "~icons/lucide/download";
 	import RepoIcon from "~icons/lucide/file-code";
 	import WebIcon from "~icons/lucide/globe";
+
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { fontSentence } from "#lib/state.svelte.ts";
 
 	interface Props {
 		font: Font;

@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import { Textarea } from "$lib/components/ui/textarea";
-	import { ucsur_map } from "$lib/ucsur";
-	import { copy } from "$lib/utils";
 	import { PersistedState } from "runed";
 	import CopyIcon from "~icons/lucide/copy";
 	import InfoIcon from "~icons/lucide/info";
+
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { Textarea } from "#lib/components/ui/textarea/index.ts";
+	import { ucsur_map } from "#lib/ucsur.ts";
+	import { copy } from "#lib/utils.ts";
 
 	let value = new PersistedState("tools-sp-ucsur-value", "");
 

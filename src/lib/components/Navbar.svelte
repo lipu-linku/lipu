@@ -10,13 +10,6 @@
 </script>
 
 <script lang="ts">
-	import iconDark from "$lib/assets/icon-dark.png";
-	import iconLight from "$lib/assets/icon-light.png";
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as Select from "$lib/components/ui/select";
-	import { getLocales, updateLocale } from "$lib/remote/lang.remote";
-	import { displayMethod, useLocale } from "$lib/state.svelte";
-	import { entries } from "$lib/utils";
 	import { mode, toggleMode } from "mode-watcher";
 	import { SvelteMap } from "svelte/reactivity";
 	import DictionaryIcon from "~icons/lucide/book-text";
@@ -30,6 +23,14 @@
 	import LightModeIcon from "~icons/lucide/sun";
 	import FontsIcon from "~icons/mdi/format-font";
 	import ToolsIcon from "~icons/mdi/wrench-outline";
+
+	import iconDark from "#lib/assets/icon-dark.png";
+	import iconLight from "#lib/assets/icon-light.png";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import { getLocales, updateLocale } from "#lib/remote/lang.remote.ts";
+	import { displayMethod, useLocale } from "#lib/state.svelte.ts";
+	import { entries } from "#lib/utils.ts";
 
 	const lang = useLocale();
 	let dialog: HTMLDialogElement;

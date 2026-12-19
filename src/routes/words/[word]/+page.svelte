@@ -1,23 +1,24 @@
 <script lang="ts">
 	import { browser } from "$app/env";
 	import { page } from "$app/state";
-	import AudioButton from "$lib/components/AudioButton.svelte";
-	import Collapsible from "$lib/components/Collapsible.svelte";
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import * as Tooltip from "$lib/components/ui/tooltip";
-	import { getGlyph } from "$lib/remote/glyphs.remote";
-	import { getLocales } from "$lib/remote/lang.remote";
-	import { getWord } from "$lib/remote/words.remote";
-	import { useLocale } from "$lib/state.svelte";
-	import { cn, copy } from "$lib/utils";
 	import BackIcon from "~icons/lucide/arrow-left";
 	import CodeIcon from "~icons/lucide/code-xml";
 	import CopyIcon from "~icons/lucide/copy";
 	import InfoIcon from "~icons/lucide/info";
 	import GraphIcon from "~icons/lucide/line-chart";
 	import ShareIcon from "~icons/lucide/share-2";
+
+	import AudioButton from "#lib/components/AudioButton.svelte";
+	import Collapsible from "#lib/components/Collapsible.svelte";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { getGlyph } from "#lib/remote/glyphs.remote.ts";
+	import { getLocales } from "#lib/remote/lang.remote.ts";
+	import { getWord } from "#lib/remote/words.remote.ts";
+	import { useLocale } from "#lib/state.svelte.ts";
+	import { cn, copy } from "#lib/utils.ts";
 
 	import GlyphCard from "./GlyphCard.svelte";
 	import UsageGraph from "./UsageGraph.svelte";

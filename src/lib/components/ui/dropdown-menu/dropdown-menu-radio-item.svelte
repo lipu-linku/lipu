@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { cn, type WithoutChild } from "$lib/utils";
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import CircleIcon from "~icons/lucide/circle";
+
+	import { cn, type WithoutChild } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

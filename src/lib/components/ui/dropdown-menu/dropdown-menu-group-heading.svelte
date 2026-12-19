@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import type { ComponentProps } from "svelte";
+
+	import { cn } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

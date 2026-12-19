@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import { cn } from "$lib/utils";
 	import type { Glyph } from "@kulupu-linku/sona";
 	import StarIcon from "~icons/lucide/star";
+
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	let { glyph, listFormat }: { glyph: Glyph; listFormat: Intl.ListFormat } = $props();
 	const id = $props.id();

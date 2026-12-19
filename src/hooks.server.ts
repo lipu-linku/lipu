@@ -1,5 +1,6 @@
-import { FALLBACK_LOCALE, getAvailableLocales, negotiateLocale } from "$lib/server/locale";
 import type { Handle } from "@sveltejs/kit/hooks";
+
+import { FALLBACK_LOCALE, getAvailableLocales, negotiateLocale } from "#lib/server/locale.ts";
 
 const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 

@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
-	import * as Card from "$lib/components/ui/card";
-	import { displayMethod, etymologiesEnabled, writingSystem } from "$lib/state.svelte";
 	import type { Word } from "@kulupu-linku/sona";
+
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { displayMethod, etymologiesEnabled, writingSystem } from "#lib/state.svelte.ts";
 
 	interface Props {
 		word: Word;

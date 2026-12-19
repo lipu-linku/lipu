@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { cn, type WithoutChild } from "$lib/utils";
 	import { Select as SelectPrimitive } from "bits-ui";
+
+	import { cn, type WithoutChild } from "#lib/utils.ts";
 
 	import { useSelectContext } from "./select-context.svelte";
 	import SelectScrollDownButton from "./select-scroll-down-button.svelte";

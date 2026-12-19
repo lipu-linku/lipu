@@ -1,7 +1,8 @@
 import { command, getRequestEvent, query } from "$app/server";
-import { getAvailableLocales } from "$lib/server/locale";
 import { error } from "@sveltejs/kit";
 import * as z from "zod";
+
+import { getAvailableLocales } from "#lib/server/locale.ts";
 
 export const getLocales = query(async () => {
 	const { fetch } = getRequestEvent();

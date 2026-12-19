@@ -1,9 +1,10 @@
 <script lang="ts">
-	import * as Chart from "$lib/components/ui/chart";
 	import type { Word } from "@kulupu-linku/sona/v2";
 	import type { UsageCategory } from "@kulupu-linku/sona/v2/utils";
 	import { scaleThreshold } from "d3-scale";
 	import { Highlight, LineChart, Points, Rule, Text } from "layerchart";
+
+	import * as Chart from "#lib/components/ui/chart/index.ts";
 
 	const { data, locale }: { data: Word["usage"]; locale: string } = $props();
 

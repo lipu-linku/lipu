@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { cn, type WithoutChild } from "$lib/utils";
 	import { Accordion as AccordionPrimitive } from "bits-ui";
+
+	import { cn, type WithoutChild } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

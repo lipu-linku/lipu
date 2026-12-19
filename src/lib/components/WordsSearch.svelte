@@ -1,20 +1,4 @@
 <script lang="ts">
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import { Field, FieldLabel, FieldLegend, FieldSet } from "$lib/components/ui/field";
-	import { Input } from "$lib/components/ui/input";
-	import * as Select from "$lib/components/ui/select";
-	import { Switch } from "$lib/components/ui/switch";
-	import {
-		categories,
-		defaultCategories,
-		etymologiesEnabled,
-		queryParamsSchema,
-		sortingDirection,
-		sortingMethod,
-		writingSystem,
-	} from "$lib/state.svelte";
-	import { cn, keys } from "$lib/utils";
 	import { useSearchParams } from "runed/kit";
 	import { onDestroy, type Component } from "svelte";
 	import NumberDescendingIcon from "~icons/lucide/arrow-down-1-0";
@@ -26,6 +10,23 @@
 	import SettingsIcon from "~icons/lucide/settings-2";
 	import ResetIcon from "~icons/lucide/undo-2";
 	import CloseIcon from "~icons/lucide/x";
+
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { Field, FieldLabel, FieldLegend, FieldSet } from "#lib/components/ui/field/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import { Switch } from "#lib/components/ui/switch/index.ts";
+	import {
+		categories,
+		defaultCategories,
+		etymologiesEnabled,
+		queryParamsSchema,
+		sortingDirection,
+		sortingMethod,
+		writingSystem,
+	} from "#lib/state.svelte.ts";
+	import { cn, keys } from "#lib/utils.ts";
 
 	import { Toggle } from "./ui/toggle";
 
