@@ -37,9 +37,9 @@
 		ku data is provided by
 		<a
 			class="underline"
-			href="http://tokipona.org/nimi_pu.txt"
+			href="https://tokipona.org/nimi_pu.txt"
 			target="_blank"
-			rel="noopenner noreferrer"
+			rel="noopener noreferrer"
 		>
 			tokipona.org
 		</a>.
@@ -49,9 +49,9 @@
 		type="single"
 		bind:value={openAccordion}
 		class="
-		**:data-bits-accordion-content:*:[div]::flex-col w-full px-6 md:w-[max(65%,600px)] **:[a,button]:cursor-pointer 
-		**:[a,button]:not-data-button-root:not-data-accordion-trigger:underline **:data-bits-accordion-content:*:[div]:flex
-		**:data-bits-accordion-content:*:[div]:gap-3
+		w-full px-6 **:data-accordion-content:*:flex **:data-accordion-content:*:flex-col
+		**:data-accordion-content:*:gap-3
+		md:w-[max(65%,600px)] **:[a,button]:cursor-pointer **:[a,button]:not-data-button-root:not-data-accordion-trigger:underline
 	"
 	>
 		<AccordionItem value="dataset">
@@ -76,19 +76,19 @@
 				<p>
 					The <a href="https://github.com/lipu-linku">Linku github organization</a> is owned by kala
 					Asi and jan Kekan San, and changes are discussed in
-					<a href="https://discord.gg/A3ZPqnHHsy" target="_blank" rel="noopener noreferrer"
-						>kulupu Linku</a
-					>.
+					<a href="https://discord.gg/A3ZPqnHHsy" target="_blank" rel="noopener noreferrer">
+						kulupu Linku
+					</a>.
 				</p>
 				<p>
 					If you are looking for the old dataset called jasima, the data can be found
-					<a href="https://linku.la/jasima/data.json" target="_blank" rel="noopener noreferrer"
-						>here</a
-					>
+					<a href="https://linku.la/jasima/data.json" target="_blank" rel="noopener noreferrer">
+						here
+					</a>
 					and the repo can be found
-					<a href="https://github.com/lipu-linku/jasima" target="_blank" rel="noopener noreferrer"
-						>here</a
-					>. Also see
+					<a href="https://github.com/lipu-linku/jasima" target="_blank" rel="noopener noreferrer">
+						here
+					</a>. Also see
 					<button onclick={() => (openAccordion = "translations")}>nimi Linku</button> for information
 					about the previous Google sheet.
 				</p>
@@ -171,8 +171,10 @@
 					kulupu Linku has an <a
 						href="https://nimi.linku.la/"
 						target="_blank"
-						rel="noopener noreferrer">instance</a
+						rel="noopener noreferrer"
 					>
+						instance
+					</a>
 					on
 					<a href="https://crowdin.com">Crowdin</a>, a localization platform, where anyone can help
 					translate data in our dataset. We support translating definitions, etymology of words,
@@ -228,9 +230,9 @@
 					built using <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">
 						SvelteKit
 					</a>,
-					<a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer"
-						>tailwindcss</a
-					>
+					<a href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer">
+						tailwindcss
+					</a>
 					, and
 					<a href="https://www.shadcn-svelte.com/" target="_blank" rel="noopener noreferrer">
 						shadcn-svelte
@@ -247,15 +249,15 @@
 			<AccordionContent class="*:[div]:space-y-3">
 				<p>
 					The survey is run annually every
-					<a href="https://suno.pona.la" target="_blank" rel="noopener noreferrer"
-						>suno pi toki pona</a
-					>, anniversary of Toki Pona, and asks the community how they use Toki Pona and the words
-					in it.
+					<a href="https://suno.pona.la" target="_blank" rel="noopener noreferrer">
+						suno pi toki pona
+					</a>, anniversary of Toki Pona, and asks the community how they use Toki Pona and the
+					words in it.
 				</p>
 				<p>
-					This data is used to fill out <button onclick={() => (openAccordion = "dataset")}
-						>the dataset</button
-					>
+					This data is used to fill out <button onclick={() => (openAccordion = "dataset")}>
+						the dataset
+					</button>
 					with up to date information about how Toki Pona is used, to make the Linku dictionary provided
 					by <button onclick={() => (openAccordion = "website")}>the website</button> and
 					<button onclick={() => (openAccordion = "bot")}>the Discord bot</button> as accurate as possible.
@@ -263,9 +265,9 @@
 				<p>
 					The survey is distributed via Google forms, and its execution and analysis are discussed
 					in
-					<a href="https://discord.gg/A3ZPqnHHsy" target="_blank" rel="noopener noreferrer"
-						>kulupu Linku</a
-					>.
+					<a href="https://discord.gg/A3ZPqnHHsy" target="_blank" rel="noopener noreferrer">
+						kulupu Linku
+					</a>.
 				</p>
 
 				<Button
@@ -296,13 +298,17 @@
 			class="underline"
 			href="https://nimi.li"
 			target="_blank"
-			rel="noopener noreferrer">nimi.li</a
-		>, a third party frontend for sona Linku created by ijo Tani, and
+			rel="noopener noreferrer"
+		>
+			nimi.li
+		</a>, a third party frontend for sona Linku created by ijo Tani, and
 		<a
 			class="underline"
 			href="https://lipamanka.gay/essays/dictionary"
 			target="_blank"
-			rel="noopener noreferrer">lipamanka's dictionary</a
-		>, which defines words based on their semantic space.
+			rel="noopener noreferrer"
+		>
+			lipamanka's dictionary
+		</a>, which defines words based on their semantic space.
 	</p>
 </main>
