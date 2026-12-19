@@ -1,4 +1,3 @@
-import { getTranslatedData } from "@kulupu-linku/sona/v2/utils";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -14,28 +13,16 @@ export function fromEntries<K extends PropertyKey, V>(arr: [K, V][]): Record<K, 
 	return Object.fromEntries(arr) as Record<K, V>;
 }
 
-export function filterValues<K extends PropertyKey, V>(
-	obj: Record<K, V>,
-	func: (key: K, value: V) => boolean,
-): Record<K, V> {
-	return fromEntries(entries(obj).filter(([k, v]) => func(k, v)));
-}
-
-export function mapValues<K extends PropertyKey, V, R>(
-	obj: Record<K, V>,
-	func: (value: V) => R,
-): Record<K, R> {
-	return fromEntries(entries(obj).map(([k, v]) => [k, func(v)]));
-}
-
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
-export function getTranslatedFallback(word: any, field: string, langcode: string) {
-	let eng = getTranslatedData(word, field, "en");
-	let result = (word ? getTranslatedData(word, field, langcode) : eng) || eng;
-	return result;
+export async function copy(text: string) {
+	try {
+		await navigator.clipboard.writeText(text);
+	} catch {
+		window.prompt("Clipboard unavailable. Copy this text:", text);
+	}
 }
 
 export type WithoutChild<T> = T extends { child?: any } ? Omit<T, "child"> : T;

@@ -2,23 +2,25 @@
 	import type { HTMLAttributes } from "svelte/elements";
 
 	interface Props extends HTMLAttributes<HTMLSpanElement> {
-		content: string;
-		separator?: string;
+		items: string[];
+		format?: (items: string[]) => string;
 		length?: number;
 	}
 
-	const { content, separator = ", ", length = 50, ...rest }: Props = $props();
-
-	const items = $derived(content.split(separator));
+	const { items, format = (items) => items.join(" "), length = 50, ...rest }: Props = $props();
 
 	let expanded = $state(false);
 </script>
 
 <span {...rest}>
-	{expanded ? content : items.slice(0, length).join(separator)}
+	{format(expanded ? items : items.slice(0, length))}
 
 	{#if items.length > length}
-		<button class="text-muted-foreground hover:underline" onclick={() => (expanded = !expanded)}>
+		<button
+			aria-expanded={expanded}
+			class="text-muted-foreground hover:underline"
+			onclick={() => (expanded = !expanded)}
+		>
 			{expanded ? "less" : "...more"}
 		</button>
 	{/if}

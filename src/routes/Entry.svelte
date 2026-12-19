@@ -81,7 +81,7 @@
 		{@render glyph()}
 
 		<span
-			class="col-4 row-1 text-end md:text-start text-(--category-color) md:col-3"
+			class="col-4 row-1 text-end text-(--category-color) md:col-3 md:text-start"
 			style:--category-color="var(--color-category-{word.usage_category})"
 		>
 			{word.usage_category}
@@ -94,6 +94,7 @@
 {#snippet glyph()}
 	{#if (writingSystem.current === "sitelen_pona" && word.primary_glyph_id) || (writingSystem.current === "sitelen_sitelen" && word.representations?.sitelen_sitelen)}
 		<span
+			aria-hidden="true"
 			class={[
 				"col-1 row-1 text-4xl [text-box:trim-both_cap_alphabetic] md:col-2",
 				writingSystem.current === "sitelen_pona" &&
@@ -103,7 +104,8 @@
 					word.representations?.sitelen_sitelen &&
 					"font-sitelen-sitelen-open",
 			]}
-			>{word.word}
+		>
+			{word.word}
 		</span>
 	{/if}
 {/snippet}

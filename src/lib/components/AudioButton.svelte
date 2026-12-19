@@ -9,13 +9,23 @@
 
 	const { audio }: Props = $props();
 
-	function play() {
-		new Audio(audio[Math.floor(Math.random() * audio.length)].link).play();
+	async function play() {
+		try {
+			await new Audio(audio[Math.floor(Math.random() * audio.length)].link).play();
+		} catch {
+			window.alert("Could not play the pronunciation. Please try again.");
+		}
 	}
 </script>
 
 {#if audio.length > 0}
-	<Button size="icon" variant="outline" class="align-middle" onclick={play}>
-		<SpeakerIcon aria-label="Speaker icon" />
+	<Button
+		aria-label="Play pronunciation"
+		size="icon"
+		variant="outline"
+		class="align-middle"
+		onclick={play}
+	>
+		<SpeakerIcon />
 	</Button>
 {/if}

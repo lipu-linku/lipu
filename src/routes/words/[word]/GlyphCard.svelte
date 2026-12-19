@@ -47,7 +47,7 @@
 			{listFormat.format(glyph.translations.names)}
 			{#if glyph.primary}
 				<div class="flex flex-col items-center">
-					<StarIcon class="size-6 inline align-text-top" />
+					<StarIcon class="inline size-6 align-text-top" />
 					<span class="text-xs">Primary</span>
 				</div>
 			{/if}
@@ -74,8 +74,9 @@
 			<span
 				class="text-(--category-color)"
 				style:--category-color="var(--color-category-foreground-{glyph.usage_category})"
-				>{glyph.usage_category}</span
 			>
+				{glyph.usage_category}
+			</span>
 			{#if usage}({usage}%){/if}
 		</p>
 	</Card.Content>

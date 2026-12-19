@@ -1,14 +1,11 @@
 <script lang="ts">
 	import * as Chart from "$lib/components/ui/chart";
-	import { useLocale } from "$lib/state.svelte";
 	import type { Word } from "@kulupu-linku/sona/v2";
 	import type { UsageCategory } from "@kulupu-linku/sona/v2/utils";
 	import { scaleThreshold } from "d3-scale";
 	import { Highlight, LineChart, Points, Rule, Text } from "layerchart";
 
-	const { data }: { data: Word["usage"] } = $props();
-
-	const lang = useLocale();
+	const { data, locale }: { data: Word["usage"]; locale: string } = $props();
 
 	// The horizontal threshold lines: each `y` is the lower bound where its
 	// category begins, so the line doubles as a boundary marker for that category.
@@ -30,7 +27,7 @@
 
 	const plots = $derived(
 		Object.entries(data).map(([date, v]) => ({
-			date: new Date(date),
+			date: new Date(`${date}-01T00:00:00`),
 			value: v,
 			color: `var(--color-${usageToCategory(v)})`,
 		})),
@@ -79,8 +76,7 @@
 			highlight: { lines: true },
 			grid: { yTicks: 10 },
 			xAxis: {
-				format: (d: Date) =>
-					d.toLocaleDateString(lang.current, { month: "2-digit", year: "2-digit" }),
+				format: (d: Date) => d.toLocaleDateString(locale, { month: "2-digit", year: "2-digit" }),
 			},
 			yAxis: {
 				format: (d) => `${d}%`,
@@ -132,7 +128,7 @@
 			<Chart.Tooltip nameKey="usage" indicator="line">
 				{#snippet formatter({ item, value })}
 					{const dateLabel = $derived(
-						context.tooltip.data?.date.toLocaleDateString(lang.current, {
+						context.tooltip.data?.date.toLocaleDateString(locale, {
 							month: "long",
 							year: "numeric",
 						}),
