@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { Button } from "$lib/components/ui/button";
 	import * as Card from "$lib/components/ui/card";
-	import { fontSentence, useLocale } from "$lib/state.svelte";
+	import { fontSentence } from "$lib/state.svelte";
 	import type { Font } from "@kulupu-linku/sona/v2";
 	import { useIntersectionObserver } from "runed";
+	import { onDestroy } from "svelte";
 	import { fly } from "svelte/transition";
 	import DownloadIcon from "~icons/lucide/download";
 	import RepoIcon from "~icons/lucide/file-code";
@@ -11,66 +12,62 @@
 
 	interface Props {
 		font: Font;
+		authors: Intl.ListFormat;
+		month: Intl.DateTimeFormat;
 	}
 
-	const { font }: Props = $props();
-
-	const lang = useLocale();
+	const { font, authors, month }: Props = $props();
 
 	let cardElement = $state<HTMLDivElement | null>(null);
-	let intersecting = $state(false);
-	useIntersectionObserver(
-		() => cardElement,
-		(entries) => {
-			intersecting = entries[0]?.isIntersecting ?? false;
-		},
-	);
-
+	let fontFace: FontFace | undefined;
+	let loaded = $state(false);
 	let malformed = $state(false);
-
-	const lastUpdatedDate = $derived(
-		font.last_updated
-			? Intl.DateTimeFormat(lang.current, { month: "long", year: "numeric" }).format(
-					new Date(font.last_updated),
-				)
-			: undefined,
-	);
 
 	const fontDescription = $derived(
 		[
-			`Created by ${new Intl.ListFormat(lang.current).format(font.author)}`,
-			`Updated on ${lastUpdatedDate}`,
-			`Licensed as ${font.license}`,
+			font.author.length && `Created by ${authors.format(font.author)}`,
+			font.last_updated && `Updated on ${month.format(new Date(font.last_updated))}`,
+			font.license && `Licensed as ${font.license}`,
 		]
-			.filter((s) => !s.includes("undefined"))
+			.filter(Boolean)
 			.join(" · "),
 	);
 
-	const loadFont = async () => {
-		const fontFace = new FontFace(
-			font.name,
-			`url("https://raw.githubusercontent.com/lipu-linku/ijo/main/nasinsitelen/${encodeURIComponent(font.filename)}")`,
-		);
-
-		try {
-			await fontFace.load();
+	useIntersectionObserver(
+		() => cardElement,
+		async ([entry]) => {
+			if (!entry?.isIntersecting || fontFace) return;
+			fontFace = new FontFace(
+				font.name,
+				`url("https://raw.githubusercontent.com/lipu-linku/ijo/main/nasinsitelen/${encodeURIComponent(font.filename)}")`,
+			);
 			document.fonts.add(fontFace);
-		} catch (e) {
-			console.error(e);
-			malformed = true;
-		}
-	};
+			try {
+				await fontFace.load();
+				loaded = true;
+			} catch (error) {
+				console.error(error);
+				malformed = true;
+			}
+		},
+		{ once: true },
+	);
+
+	onDestroy(() => {
+		if (fontFace) document.fonts.delete(fontFace);
+	});
 </script>
 
-<Card.Root bind:ref={cardElement} class={[malformed && "hidden"]}>
-	<Card.Header class="relative">
-		<Card.Title class="max-w-[10ch] text-2xl md:max-w-full">{font.name}</Card.Title>
-		<Card.Description>{fontDescription}</Card.Description>
-		<nav class="absolute inset-e-4 flex items-center gap-2">
+<Card.Root bind:ref={cardElement} class={["wrap-anywhere", malformed && "hidden"]}>
+	<Card.Header class="grid-cols-[1fr_auto]">
+		<Card.Title class="text-2xl">{font.name}</Card.Title>
+		<Card.Description class="col-span-full">{fontDescription}</Card.Description>
+		<nav class="col-start-2 row-start-1 flex items-center gap-2">
 			{#if font.links.repo}
 				<Button
 					variant="outline"
 					size="icon"
+					aria-label="Repository for {font.name}"
 					href={font.links.repo}
 					target="_blank"
 					rel="noopener noreferrer"
@@ -82,6 +79,7 @@
 				<Button
 					variant="outline"
 					size="icon"
+					aria-label="Website for {font.name}"
 					href={font.links.webpage}
 					target="_blank"
 					rel="noopener noreferrer"
@@ -92,6 +90,7 @@
 			<Button
 				variant="outline"
 				size="icon"
+				aria-label="Download {font.name}"
 				href="https://raw.githubusercontent.com/lipu-linku/ijo/main/nasinsitelen/{font.filename}"
 				download
 			>
@@ -101,17 +100,10 @@
 	</Card.Header>
 
 	<Card.Content class="text-3xl">
-		{#if intersecting}
-			{#await loadFont()}
-				Loading...
-			{:then}
-				<span transition:fly={{ y: 10, duration: 200 }} style="font-family: '{font.name}'">
-					{#if fontSentence.current.match(/[\u{F1900}-\u{F19FF}]/gu)}{/if}
-					{fontSentence.current.trim()}
-				</span>
-			{:catch}
-				The font failed to load.
-			{/await}
+		{#if loaded}
+			<span transition:fly={{ y: 10, duration: 200 }} style="font-family: '{font.name}'">
+				{fontSentence.current.trim()}
+			</span>
 		{:else}
 			Loading...
 		{/if}

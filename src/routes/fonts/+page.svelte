@@ -3,7 +3,8 @@
 	import { Button } from "$lib/components/ui/button";
 	import { Input } from "$lib/components/ui/input";
 	import { getFonts } from "$lib/remote/fonts.remote";
-	import { fontSentence } from "$lib/state.svelte";
+	import { getLocales } from "$lib/remote/lang.remote";
+	import { defaultFontSentence, fontSentence, useLocale } from "$lib/state.svelte";
 	import KeyboardIcon from "~icons/lucide/keyboard";
 	import KeyboardOffIcon from "~icons/lucide/keyboard-off";
 	import ResetIcon from "~icons/lucide/rotate-cw";
@@ -11,26 +12,16 @@
 	import FontEntry from "./FontEntry.svelte";
 	import SitelenKeyboard from "./SitelenKeyboard.svelte";
 
-	const fonts = await getFonts();
+	const lang = useLocale();
+	const [fonts, locales] = await Promise.all([getFonts(), getLocales()]);
+	const locale = $derived(locales[lang.current]?.locale ?? "en");
+	const authors = $derived(new Intl.ListFormat(locale));
+	const month = $derived(
+		new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }),
+	);
 
-	let ucsur = $state(false);
-	let ligatures = $state(false);
-	let search = $state("");
 	let keyboardOpen = $state(false);
 	let fontSentenceInput = $state<HTMLInputElement | null>(null);
-
-	const filtered = $derived(
-		fonts
-			.filter(([, f]) =>
-				search
-					? f.name.includes(search) ||
-						f.filename.includes(search) ||
-						f.author.some((it) => it.includes(search))
-					: true,
-			)
-			.filter(([, f]) => (ucsur ? f.ucsur : true))
-			.filter(([, f]) => (ligatures ? f.ligatures : true)),
-	);
 
 	$effect(() => {
 		if (window.matchMedia("(width >= 48rem)").matches) keyboardOpen = true;
@@ -49,6 +40,7 @@
 	<div class="flex items-center gap-2">
 		<Input
 			class="font-sitelen-seli-juniko md:text-2xl"
+			aria-label="Font preview text"
 			bind:value={fontSentence.current}
 			bind:ref={fontSentenceInput}
 		/>
@@ -56,6 +48,8 @@
 			class="aspect-square"
 			size="icon"
 			variant="outline"
+			aria-label={keyboardOpen ? "Hide sitelen pona keyboard" : "Show sitelen pona keyboard"}
+			aria-expanded={keyboardOpen}
 			onclick={() => (keyboardOpen = !keyboardOpen)}
 		>
 			{#if !keyboardOpen}
@@ -68,7 +62,8 @@
 			class="aspect-square"
 			size="icon"
 			variant="outline"
-			onclick={() => (fontSentence.current = "jan li pana e moku tawa sina")}
+			aria-label="Reset font preview text"
+			onclick={() => (fontSentence.current = defaultFontSentence)}
 		>
 			<ResetIcon />
 		</Button>
@@ -80,41 +75,10 @@
 
 	<!-- that's a fancier space-y-2 that ignores hidden font cards -->
 	<ul class="flex flex-col *:not-last:not-has-[&.hidden]:mb-2">
-		{#each filtered as [id, font] (id)}
+		{#each fonts as [id, font] (id)}
 			<li>
-				<FontEntry {font} />
+				<FontEntry {font} {authors} {month} />
 			</li>
 		{/each}
 	</ul>
 </main>
-<!-- TODO: Work on the fonts search more, it needs attention -->
-<!-- 
-<aside class="sticky min-w-1/5 inset-bs-0 end-0 h-dvh px-2 py-4">
-	<Card.Root class="h-full">
-		<Card.Header>
-			<Card.Title class="text-xl">Font Display Settings</Card.Title>
-		</Card.Header>
-
-		<Card.Content class="px-4 flex flex-col gap-4">
-			<div class="flex flex-col gap-4">
-				<div class="flex flex-col gap-2 mb-2">
-					<Input id="search-input" aria-label="Search for fonts" bind:value={search} />
-				</div>
-
-				<div class="flex items-center gap-2">
-					<Checkbox id="ucsur-input" aria-labelledby="ucsur-label" bind:checked={ucsur} />
-					<Label for="ucsur-input" id="ucsur-label">Only Show UCSUR Fonts</Label>
-				</div>
-
-				<div class="flex items-center gap-2">
-					<Checkbox
-						id="ligatures-input"
-						aria-labelledby="ligatures-label"
-						bind:checked={ligatures}
-					/>
-					<Label for="ligatures-input" id="ligatures-label">Only Show Ligature Fonts</Label>
-				</div>
-			</div>
-		</Card.Content>
-	</Card.Root>
-</aside> -->
