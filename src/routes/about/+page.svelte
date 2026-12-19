@@ -68,10 +68,9 @@
 					contributions are only available to maintainers or via pull requests.
 				</p>
 				<p>
-					Changes to the source language data are automatically synced to
-					<button onclick={() => (openAccordion = "translations")}>Crowdin</button>, and changes to
-					Crowdin translations are automatically synced to the dataset. Subsequently, all data in
-					the dataset is made available via the API hosted alongside
+					We edit English text and translations in
+					<button onclick={() => (openAccordion = "translations")}>NocoDB</button>. Our tools sync
+					those edits back to the dataset, which you can access through the API or
 					<button onclick={() => (openAccordion = "website")}>the website</button>.
 				</p>
 				<p>
@@ -169,34 +168,20 @@
 			</AccordionTrigger>
 			<AccordionContent>
 				<p>
-					kulupu Linku has an <a
-						href="https://nimi.linku.la/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						instance
+					You can help translate definitions, commentary, and the origins of toki pona words and
+					sitelen pona glyphs.
+				</p>
+				<p>
+					Create an account on <a href="https://noco.linku.la/">Linku’s NocoDB</a>, then ask a
+					maintainer in <a href="https://discord.gg/A3ZPqnHHsy">kulupu Linku on Discord</a> for access
+					to the workspace.
+				</p>
+				<p>
+					Once you have access, open the <strong>sona</strong> base in NocoDB and follow the
+					<a href="https://github.com/lipu-linku/sona/blob/main/TRANSLATING.md">
+						translation guide
 					</a>
-					on
-					<a href="https://crowdin.com">Crowdin</a>, a localization platform, where anyone can help
-					translate data in our dataset. We support translating definitions, etymology of words,
-					etymology of sitelen pona, and commentary.
-				</p>
-				<p>
-					If there are any changes on Crowdin, such as approved translations or newly available
-					languages, they are automatically mirrored to
-					<button onclick={() => (openAccordion = "dataset")}>the dataset</button>. This also works
-					in reverse; changes to the dataset are mirrored to Crowdin, including changes to source
-					data.
-				</p>
-				<p>
-					Our Crowdin instance is managed by jan Kekan San, kala Asi, and jan Tepo, with specific
-					languages managed by many others.
-				</p>
-
-				<p>
-					Contributions to existing languages are open to anyone; corrections, new languages, and
-					other work are discussed in
-					<a href="https://discord.gg/A3ZPqnHHsy">kulupu Linku</a>.
+					to find your language and start translating.
 				</p>
 				<p>
 					If you're looking for the Google sheet previously named nimi Linku, it can be found
