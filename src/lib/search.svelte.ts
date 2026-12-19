@@ -5,42 +5,42 @@ import MiniSearch from "minisearch";
 // adapted directly from jan Tani's excellent nimi.li project with their permission:
 // https://github.com/cubedhuang/sona-nimi/blob/master/src/routes/(words)/%2Bpage.svelte
 
-const normalizeQuery = (q: string) =>
+const normalizeTerm = (q: string) =>
 	q
 		.normalize("NFD")
 		.replace(/[\u0300-\u036f]/g, "")
-		.toLocaleLowerCase()
+		.toLowerCase()
 		.trim();
 
-function sortWords(a: Word, b: Word) {
+function wordComparator() {
 	const dir = sortingDirection.current === "ascending" ? 1 : -1;
-
-	switch (sortingMethod.current) {
-		case "alphabetical":
-			return dir * a.word.toLowerCase().localeCompare(b.word.toLowerCase());
-		case "usage":
-			return dir * ((Object.values(a.usage).at(-1) ?? 0) - (Object.values(b.usage).at(-1) ?? 0));
+	if (sortingMethod.current === "usage") {
+		return (a: Word, b: Word) =>
+			dir * ((Object.values(a.usage).at(-1) ?? 0) - (Object.values(b.usage).at(-1) ?? 0));
 	}
+	return (a: Word, b: Word) => dir * a.word.toLowerCase().localeCompare(b.word.toLowerCase());
 }
 
 function buildMiniSearch(words: Word[]) {
-	const ms = new MiniSearch({
+	const ms = new MiniSearch<Word>({
 		fields: [
 			"word",
 			"ku_data",
-			"source_lang",
+			"source_language",
 			"author",
 			"see_also",
 			"translations.definition",
 			"translations.etymology",
 			"translations.commentary",
 		],
-		extractField: (word: Word, field) => {
-			let nested_field = field.startsWith("translations")
-				? word.translations[field.slice(13) as keyof Word["translations"]] // strip "translations." prefix
-				: word[field as keyof Word];
-			if (Array.isArray(nested_field)) nested_field = nested_field.join(", ");
-			return nested_field ?? "";
+		processTerm: normalizeTerm,
+		extractField: (word, field) => {
+			if (field === "ku_data") return Object.keys(word.ku_data ?? {}).join(", ");
+			if (field.startsWith("translations.")) {
+				return word.translations[field.slice(13) as keyof Word["translations"]];
+			}
+			const value = word[field as keyof Word];
+			return Array.isArray(value) ? value.join(", ") : value;
 		},
 		searchOptions: {
 			boost: { word: 100, "translations.definition": 5 },
@@ -52,20 +52,19 @@ function buildMiniSearch(words: Word[]) {
 	return ms;
 }
 
-/**
- * Pure search+sort over a pre-fetched word map.
- * Safe to call from both the browser and server endpoints (e.g. suggestions.json).
- */
+function rankedMatches(index: MiniSearch<Word>, words: Record<string, Word>, query: string) {
+	const compare = wordComparator();
+	return index
+		.search(query)
+		.sort((a, b) => b.score - a.score || compare(words[a.id], words[b.id]))
+		.map(({ id }) => words[id]);
+}
+
 export function searchWords(words: Record<string, Word>, query: string): Word[] {
-	const q = normalizeQuery(query);
 	const all = Object.values(words);
-
-	if (q === "") return all.toSorted(sortWords);
-
-	return buildMiniSearch(all)
-		.search(q)
-		.map((it) => ({ ...words[it.id], score: it.score }))
-		.sort((a, b) => (a.score !== b.score ? b.score - a.score : sortWords(a, b)));
+	return query.trim()
+		? rankedMatches(buildMiniSearch(all), words, query)
+		: all.sort(wordComparator());
 }
 
 /**
@@ -85,22 +84,19 @@ export class WordSearch {
 		this.#q = q;
 	}
 
-	#filtered = $derived.by(() =>
-		Object.values(this.#words()).filter(
-			(w) => w.usage_category === "sandbox" || categories.current[w.usage_category],
-		),
-	);
+	#filtered = $derived.by(() => {
+		const enabled = categories.current;
+		return Object.values(this.#words()).filter(
+			(w) => w.usage_category === "sandbox" || enabled[w.usage_category],
+		);
+	});
 
 	#index = $derived.by(() => buildMiniSearch(this.#filtered));
 
 	results = $derived.by(() => {
-		const q = normalizeQuery(this.#q());
-		if (q === "") return this.#filtered.toSorted(sortWords);
-
-		const wordsMap = this.#words();
-		return this.#index
-			.search(q)
-			.map((it) => ({ ...wordsMap[it.id], score: it.score }))
-			.sort((a, b) => (a.score !== b.score ? b.score - a.score : sortWords(a, b)));
+		const q = this.#q().trim();
+		return q
+			? rankedMatches(this.#index, this.#words(), q)
+			: this.#filtered.toSorted(wordComparator());
 	});
 }

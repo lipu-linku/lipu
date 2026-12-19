@@ -3,7 +3,6 @@ import type { UsageCategory } from "@kulupu-linku/sona/v2/utils";
 import { PersistedState } from "runed";
 import { createSearchParamsSchema } from "runed/kit";
 import { createContext } from "svelte";
-import * as z from "zod";
 
 export class LocaleState {
 	current = $state("en");
@@ -13,35 +12,7 @@ export class LocaleState {
 	}
 }
 
-/**
- *
- * The active locale provided by the root layout.
- */
 export const [useLocale, setLocaleContext] = createContext<LocaleState>();
-
-export const categoriesCodec = z.codec(
-	z.string().optional(),
-	z.object({
-		core: z.boolean().default(true),
-		common: z.boolean().default(true),
-		uncommon: z.boolean().default(false),
-		obscure: z.boolean().default(false),
-	}),
-	{
-		decode: (list) => {
-			if (!list) return {};
-			const enabled = list.split(",").filter(Boolean);
-
-			return fromEntries(keys(defaultCategories).map((k) => [k, enabled.includes(k)]));
-		},
-		encode: (obj) =>
-			obj
-				? keys(obj)
-						.filter((k) => obj[k])
-						.join(",")
-				: undefined,
-	},
-);
 
 export const queryParamsSchema = createSearchParamsSchema({
 	q: { type: "string", default: "" },
@@ -58,8 +29,14 @@ export const defaultCategories: Record<Exclude<UsageCategory, "sandbox">, boolea
 
 export const categories = new PersistedState("categories", defaultCategories, {
 	serializer: {
-		deserialize: categoriesCodec.decode,
-		serialize: (val) => categoriesCodec.encode(val) ?? "{}",
+		deserialize: (list) => {
+			const enabled = list.split(",");
+			return fromEntries(keys(defaultCategories).map((key) => [key, enabled.includes(key)]));
+		},
+		serialize: (value) =>
+			keys(value)
+				.filter((key) => value[key])
+				.join(",") || "none",
 	},
 });
 
@@ -87,7 +64,5 @@ export const sortingDirection = new PersistedState<"descending" | "ascending">(
 
 export const etymologiesEnabled = new PersistedState("etymologies_enabled", false);
 
-export const fontSentence = new PersistedState(
-	"font_sentence",
-	"󱦀󱥾󱤧󱦅󱤉󱦁 · jan li pana e moku tawa sina",
-);
+export const defaultFontSentence = "󱦀󱥾󱤧󱦅󱤉󱦁 · jan li pana e moku tawa sina";
+export const fontSentence = new PersistedState("font_sentence", defaultFontSentence);
