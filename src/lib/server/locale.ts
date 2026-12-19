@@ -1,33 +1,38 @@
+import type { Languages } from "@kulupu-linku/sona/v2";
 import { client } from "@kulupu-linku/sona/v2/client";
 
 export const FALLBACK_LOCALE = "en";
 
 const AVAILABLE_TTL = 1000 * 60 * 60; // 1 hour
 
-// The set of available locale ids is global configuration, not request-specific
-// state, so it is safe to memoize across requests within an isolate.
-let availableCache: { ids: Set<string>; expires: number } | undefined;
+let availableCache:
+	| {
+			locales: Languages;
+			ids: Set<string>;
+			tags: Map<string, string>;
+			expires: number;
+	  }
+	| undefined;
 
-/**
- * Fetches the set of locale ids the dictionary supports, memoized with a TTL so
- * locale negotiation costs at most one API round-trip per hour instead of one
- * per candidate per request.
- */
-export async function getAvailableLocaleIds(fetch: typeof globalThis.fetch): Promise<Set<string>> {
-	if (availableCache && availableCache.expires > Date.now()) return availableCache.ids;
+export async function getAvailableLocales(fetch: typeof globalThis.fetch) {
+	if (availableCache && availableCache.expires > Date.now()) return availableCache;
 
 	try {
-		const locales = await client({ fetch })
-			.v2.languages.$get()
-			.then((r) => r.json());
+		const res = await client({ fetch }).v2.languages.$get();
+		if (!res.ok) return availableCache;
+		const locales = await res.json();
 		const ids = new Set(Object.keys(locales));
-		availableCache = { ids, expires: Date.now() + AVAILABLE_TTL };
-		return ids;
+		if (!ids.size) return availableCache;
+		const tags = new Map<string, string>();
+		for (const [id, language] of Object.entries(locales)) {
+			tags.set(id.toLowerCase().replaceAll("_", "-"), id);
+			tags.set(language.locale.toLowerCase(), id);
+		}
+		availableCache = { locales, ids, tags, expires: Date.now() + AVAILABLE_TTL };
 	} catch {
-		// On a transient API failure, reuse the last good list if we have one so a
-		// blip doesn't reset everyone to the fallback locale.
-		return availableCache?.ids ?? new Set([FALLBACK_LOCALE]);
+		// Keep the last good list on transient API failures.
 	}
+	return availableCache;
 }
 
 /**
@@ -37,17 +42,19 @@ export async function getAvailableLocaleIds(fetch: typeof globalThis.fetch): Pro
  */
 export function negotiateLocale({
 	available,
+	tags,
 	cookie,
 	acceptLanguage,
 }: {
 	available: Set<string>;
+	tags?: Map<string, string>;
 	cookie: string | undefined;
 	acceptLanguage: string | null;
 }): string {
 	if (cookie && available.has(cookie)) return cookie;
 
 	// Case-insensitive lookup from a normalized tag back to the canonical id.
-	const canonical = new Map([...available].map((id) => [id.toLowerCase(), id]));
+	const canonical = tags ?? new Map([...available].map((id) => [id.toLowerCase(), id]));
 
 	for (const tag of parseAcceptLanguage(acceptLanguage)) {
 		const exact = canonical.get(tag);
@@ -70,7 +77,7 @@ function parseAcceptLanguage(header: string | null): string[] {
 		.split(",")
 		.map((part) => {
 			const [tag, ...params] = part.trim().split(";");
-			const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+			const q = params.map((p) => p.trim()).find((p) => /^q=/i.test(p));
 			const quality = q ? Number.parseFloat(q.slice(2)) : 1;
 			return { tag: tag!.trim().toLowerCase(), quality: Number.isFinite(quality) ? quality : 0 };
 		})
