@@ -1,12 +1,10 @@
 <script lang="ts">
-	import { pushState } from "$app/navigation";
-	import { page } from "$app/state";
 	import { Button, buttonVariants } from "$lib/components/ui/button";
 	import * as Card from "$lib/components/ui/card";
 	import { Field, FieldLabel, FieldLegend, FieldSet } from "$lib/components/ui/field";
 	import { Input } from "$lib/components/ui/input";
 	import * as Select from "$lib/components/ui/select";
-	import Switch from "$lib/components/ui/switch/switch.svelte";
+	import { Switch } from "$lib/components/ui/switch";
 	import {
 		categories,
 		defaultCategories,
@@ -36,19 +34,26 @@
 	const params = useSearchParams(queryParamsSchema, { debounce: 150 });
 	onDestroy(() => params.cleanup());
 
-	const focusSearch = (e: KeyboardEvent) => {
-		if (e.key === "/" && document.activeElement?.id !== "search-input") {
-			e.preventDefault();
-			document.getElementById("search-input")!.focus();
-			let input = document.activeElement as HTMLInputElement;
-			input?.select();
-		}
+	const inputs: Record<"sidebar" | "mobile", HTMLInputElement | null> = {
+		sidebar: null,
+		mobile: null,
 	};
+
+	const focusSearch = (e: KeyboardEvent) => {
+		if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
+		if (!(e.target instanceof Element)) return;
+		if (e.target.closest("dialog:modal, input, textarea, [contenteditable]")) return;
+
+		const input = inputs.sidebar?.checkVisibility() ? inputs.sidebar : inputs.mobile;
+		if (!input) return;
+		e.preventDefault();
+		input.focus();
+		input.select();
+	};
+
 	const resetOptions = () => {
 		params.reset();
-		categories.current = defaultCategories;
-
-		pushState(page.url.href, {});
+		if (!sandbox) categories.current = defaultCategories;
 	};
 
 	const sortingOptions = {
@@ -83,8 +88,8 @@
 <svelte:window onkeydown={focusSearch} />
 
 <search class="sticky inset-e-0 inset-bs-0 col-3 row-1 hidden h-dvh px-2 py-4 xl:block">
-	<form action="/" class="flex h-full flex-col gap-4 px-2" role="search">
-		{@render inputField()}
+	<form class="flex h-full flex-col gap-4 px-2" role="search">
+		{@render inputField("sidebar")}
 
 		<Card.Root>
 			<Card.Header>
@@ -103,11 +108,12 @@
 <search
 	class="fixed inset-s-18 inset-e-4 inset-be-4 z-20 flex items-center gap-2 md:inset-s-auto md:inset-e-4 xl:hidden"
 >
-	{@render inputField("h-12 dark:bg-secondary")}
+	{@render inputField("mobile", "h-12 dark:bg-secondary")}
 
 	<Button
 		command="show-modal"
 		commandfor="words-search-options"
+		aria-label="Open search options"
 		variant="secondary"
 		size="icon"
 		class="size-12 shadow-2xl"
@@ -117,12 +123,19 @@
 
 	<dialog
 		id="words-search-options"
+		aria-labelledby="search-options-title"
 		closedby="any"
 		class="fixed inset-bs-[unset] w-full max-w-full translate-0 flex-col gap-2 border-bs bg-background/80 p-4 backdrop-blur-lg transition-[translate,display,overlay] duration-200 open:flex open:translate-0 open:starting:translate-y-full"
 	>
 		<header class="flex items-center justify-between">
-			<h1 class="text-xl">Search Options</h1>
-			<Button command="close" commandfor="words-search-options" variant="ghost" size="icon">
+			<h1 id="search-options-title" class="text-xl">Search Options</h1>
+			<Button
+				command="close"
+				commandfor="words-search-options"
+				aria-label="Close search options"
+				variant="ghost"
+				size="icon"
+			>
 				<CloseIcon />
 			</Button>
 		</header>
@@ -133,8 +146,9 @@
 	</dialog>
 </search>
 
-{#snippet inputField(className?: string)}
+{#snippet inputField(placement: keyof typeof inputs, className?: string)}
 	<Input
+		bind:ref={inputs[placement]}
 		class={cn("bg-background", className)}
 		placeholder="o alasa e nimi"
 		type="search"
@@ -143,11 +157,12 @@
 		autocapitalize="off"
 		autocomplete="off"
 		bind:value={params.q}
-		id="search-input"
+		aria-label={sandbox ? "Search sandbox" : "Search dictionary"}
 	/>
 {/snippet}
 
 {#snippet filters(prefix: string)}
+	{const portalProps = $derived(prefix === "dialog" ? { to: "#words-search-options" } : undefined)}
 	{#if !sandbox}
 		<FieldSet class="grid grid-cols-2 gap-2">
 			<FieldLegend class="sr-only">Usage categories</FieldLegend>
@@ -198,7 +213,7 @@
 				<CurrentSortIcon />
 				{sortingOptions[sortingMethod.current].label}
 			</Select.Trigger>
-			<Select.Content>
+			<Select.Content {portalProps}>
 				{#each Object.entries(sortingOptions) as [method, { label, ascending_icon, descending_icon }] (method)}
 					{const Icon = $derived(
 						sortingDirection.current === "ascending" ? ascending_icon : descending_icon,
@@ -214,7 +229,7 @@
 				<currentSortDir.icon />
 				{currentSortDir.label}
 			</Select.Trigger>
-			<Select.Content>
+			<Select.Content {portalProps}>
 				{#each Object.entries(sortDirectionOptions) as [direction, { label, icon: Icon }] (direction)}
 					<Select.Item value={direction} {label}><Icon /> {label}</Select.Item>
 				{/each}

@@ -32,6 +32,7 @@
 	import ToolsIcon from "~icons/mdi/wrench-outline";
 
 	const lang = useLocale();
+	let dialog: HTMLDialogElement;
 
 	const locales = await getLocales();
 
@@ -92,6 +93,7 @@
 <Button
 	command="show-modal"
 	commandfor="navbar"
+	aria-label="Open navigation"
 	size="icon"
 	class="fixed inset-s-4 inset-be-4 z-20 size-12 shadow-2xl md:hidden"
 >
@@ -99,7 +101,9 @@
 </Button>
 
 <dialog
+	bind:this={dialog}
 	id="navbar"
+	aria-label="Navigation"
 	closedby="any"
 	class="fixed inset-bs-[unset] w-full max-w-full translate-0 flex-col gap-2 border-bs bg-background/80 p-4 backdrop-blur-lg transition-[translate,display,overlay] duration-200 open:flex open:translate-0 open:starting:translate-y-full"
 >
@@ -124,6 +128,7 @@
 						variant="link"
 						class="w-full justify-start p-0 md:has-[>svg]:px-0"
 						href={link.href}
+						onclick={() => dialog.requestClose()}
 					>
 						<link.icon />
 						{link.label}
@@ -168,7 +173,7 @@
 			</Select.Content>
 		</Select.Root>
 
-		<Button variant="default" size="icon" aria-label="Open theme menu" onclick={toggleMode}>
+		<Button variant="default" size="icon" aria-label="Toggle dark mode" onclick={toggleMode}>
 			{#if mode.current === "light"}
 				<LightModeIcon />
 			{:else}
