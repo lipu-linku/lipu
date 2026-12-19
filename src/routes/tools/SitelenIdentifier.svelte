@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { buttonVariants } from "$lib/components/ui/button";
-	import Button from "$lib/components/ui/button/button.svelte";
+	import { Button, buttonVariants } from "$lib/components/ui/button";
 	import * as Card from "$lib/components/ui/card";
 	import * as Select from "$lib/components/ui/select";
 	import { PersistedState } from "runed";
@@ -120,6 +119,7 @@
 			<Button
 				variant="ghost"
 				size="icon"
+				aria-label="View the sitelen pona lookup table"
 				href="https://tokipona.org/sitelen_pona.html"
 				target="_blank"
 				rel="noopener noreferrer"

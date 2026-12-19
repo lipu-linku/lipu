@@ -3,6 +3,7 @@
 	import * as Card from "$lib/components/ui/card";
 	import { Input } from "$lib/components/ui/input";
 	import * as Select from "$lib/components/ui/select";
+	import { copy } from "$lib/utils";
 	import { PersistedState } from "runed";
 	import CopyIcon from "~icons/lucide/copy";
 	import InfoIcon from "~icons/lucide/info";
@@ -27,7 +28,6 @@
 			mute: 20,
 			luka: 5,
 			tu: 2,
-			wan: 1,
 		};
 		const ale = Math.floor(from / words.ale);
 		const mute = Math.floor((from - ale * words.ale) / words.mute);
@@ -50,13 +50,13 @@
 	}
 
 	function nasin_nanpa_pona(from: number): ConverterResult {
-		if (from < 0)
+		if (from < 0 || !Number.isFinite(from))
 			return { type: "err", message: `${from} cannot be represented using this system!` };
 		if (from === 0) return { type: "ok", value: "ala" };
 
 		function sectionWords(raw: string): ConverterResult {
 			let parts = [];
-			for (let i = -raw.length % 2; i < raw.length; i += 2) {
+			for (let i = 0; i < raw.length; i += 2) {
 				const digit = parseInt(raw.slice(i, i + 2));
 				if (digit !== 0) {
 					const words = pu_precise(digit);
@@ -68,7 +68,11 @@
 			return { type: "ok", value: parts.join(" ") };
 		}
 
-		let [int, frac] = from.toString().split(".") as [string, string?];
+		const decimal = from.toLocaleString("en-US", {
+			useGrouping: false,
+			maximumSignificantDigits: 21,
+		});
+		let [int, frac] = decimal.split(".");
 
 		if (int.length % 2 === 1) int = "0" + int;
 		if (frac && frac.length % 2 === 1) frac = frac + "0";
@@ -152,8 +156,9 @@
 			<Button
 				variant="ghost"
 				size="icon"
+				aria-label="Copy converted number"
 				disabled={result.type === "err"}
-				onclick={() => (result.type === "ok" ? navigator.clipboard.writeText(result.value) : {})}
+				onclick={() => result.type === "ok" && copy(result.value)}
 			>
 				<CopyIcon />
 			</Button>
@@ -161,6 +166,7 @@
 			<Button
 				variant="ghost"
 				size="icon"
+				aria-label="About Toki Pona number systems"
 				href="https://sona.pona.la/wiki/Number_systems"
 				target="_blank"
 				rel="noopener noreferrer"
@@ -178,6 +184,7 @@
 		<div class="grid grid-cols-[1fr_min-content] gap-2">
 			<Input
 				type="number"
+				aria-label="Decimal number"
 				bind:value={() => value.current, (v) => (value.current = v ?? 0)}
 				placeholder="123"
 			/>
