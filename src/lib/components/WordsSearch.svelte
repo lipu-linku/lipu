@@ -3,8 +3,8 @@
 	import { page } from "$app/state";
 	import { Button, buttonVariants } from "$lib/components/ui/button";
 	import * as Card from "$lib/components/ui/card";
+	import { Field, FieldLabel, FieldLegend, FieldSet } from "$lib/components/ui/field";
 	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
 	import * as Select from "$lib/components/ui/select";
 	import Switch from "$lib/components/ui/switch/switch.svelte";
 	import {
@@ -48,7 +48,7 @@
 		params.reset();
 		categories.current = defaultCategories;
 
-		pushState(page.url, {});
+		pushState(page.url.href, {});
 	};
 
 	const sortingOptions = {
@@ -92,7 +92,7 @@
 			</Card.Header>
 
 			<Card.Content class="flex flex-col gap-4">
-				{@render filters()}
+				{@render filters("sidebar")}
 
 				{@render actionButtons()}
 			</Card.Content>
@@ -122,12 +122,12 @@
 	>
 		<header class="flex items-center justify-between">
 			<h1 class="text-xl">Search Options</h1>
-			<Button command="close" commandfor="words-search-options" variant="ghost" size="icon"
-				><CloseIcon /></Button
-			>
+			<Button command="close" commandfor="words-search-options" variant="ghost" size="icon">
+				<CloseIcon />
+			</Button>
 		</header>
 		<form class="flex h-full flex-col gap-4 pbs-0" role="search">
-			{@render filters()}
+			{@render filters("dialog")}
 			{@render actionButtons()}
 		</form>
 	</dialog>
@@ -147,9 +147,10 @@
 	/>
 {/snippet}
 
-{#snippet filters()}
+{#snippet filters(prefix: string)}
 	{#if !sandbox}
-		<fieldset class="grid grid-cols-2 gap-2">
+		<FieldSet class="grid grid-cols-2 gap-2">
+			<FieldLegend class="sr-only">Usage categories</FieldLegend>
 			{#each keys(categories.current) as category}
 				<div
 					class="flex items-center gap-2"
@@ -170,25 +171,23 @@
 					</Toggle>
 				</div>
 			{/each}
-		</fieldset>
-	{/if}
+		</FieldSet>
 
-	{#if !sandbox}
-		<div class="flex flex-col items-center justify-center gap-4 md:flex-row">
-			<Label for="writing-system-switch" class="font-sitelen-seli-kiwen text-3xl"
-				>sitelen+pona</Label
-			>
+		<Field orientation="horizontal" class="w-fit flex-col gap-4 self-center md:flex-row">
+			<FieldLabel for="{prefix}-writing-system" class="font-sitelen-seli-kiwen text-3xl">
+				sitelen+pona
+			</FieldLabel>
 			<Switch
-				id="writing-system-switch"
+				id="{prefix}-writing-system"
 				bind:checked={
 					() => writingSystem.current === "sitelen_sitelen",
 					(val) => (writingSystem.current = val ? "sitelen_sitelen" : "sitelen_pona")
 				}
 			/>
-			<Label for="writing-system-switch" class="font-sitelen-sitelen-open text-3xl"
-				>sitelen suwi</Label
-			>
-		</div>
+			<FieldLabel for="{prefix}-writing-system" class="font-sitelen-sitelen-open text-3xl">
+				sitelen suwi
+			</FieldLabel>
+		</Field>
 	{/if}
 
 	<div class="grid gap-2">
@@ -223,14 +222,10 @@
 		</Select.Root>
 	</div>
 
-	<div class="flex items-center justify-center gap-2">
-		<Switch
-			bind:checked={etymologiesEnabled.current}
-			id="show-etymologies-checkbox"
-			aria-labelledby="show-etymologies-label"
-		/>
-		<Label id="show-etymologies-label" for="show-etymologies-checkbox">Etymologies</Label>
-	</div>
+	<Field orientation="horizontal" class="w-fit gap-2 self-center">
+		<Switch bind:checked={etymologiesEnabled.current} id="{prefix}-etymologies" />
+		<FieldLabel for="{prefix}-etymologies">Etymologies</FieldLabel>
+	</Field>
 {/snippet}
 
 {#snippet actionButtons()}
