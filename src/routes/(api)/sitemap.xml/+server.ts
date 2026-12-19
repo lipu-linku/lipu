@@ -1,13 +1,15 @@
-import { keys } from "$lib/utils";
-import { client } from "@kulupu-linku/sona/v2/client";
+import { getSandbox, getWords } from "$lib/remote/words.remote";
+import { FALLBACK_LOCALE } from "$lib/server/locale";
 
 import type { RequestHandler } from "./$types";
 
-export const GET = (async ({ fetch }) => {
-	const words = await client({ fetch }).v1.words.$get({ query: {} });
-	const sandbox = await client({ fetch }).v1.sandbox.$get({ query: {} });
+export const GET = (async () => {
+	const [words, sandbox] = await Promise.all([
+		getWords(FALLBACK_LOCALE),
+		getSandbox(FALLBACK_LOCALE),
+	]);
 
-	return new Response(render([...keys(words), ...keys(sandbox)]), {
+	return new Response(render([...Object.keys(words), ...Object.keys(sandbox)]), {
 		headers: {
 			"Content-Type": "application/xml",
 		},
@@ -21,5 +23,6 @@ const render = (words: string[]) =>
 <url><loc>https://linku.la/about</loc></url>
 <url><loc>https://linku.la/sandbox</loc></url>
 <url><loc>https://linku.la/fonts</loc></url>
-${words.map((word) => `<url><loc>https://linku.la/words/${word}</loc></url>`).join("")}
+<url><loc>https://linku.la/tools</loc></url>
+${words.map((word) => `<url><loc>https://linku.la/words/${encodeURIComponent(word)}</loc></url>`).join("")}
 </urlset>`;

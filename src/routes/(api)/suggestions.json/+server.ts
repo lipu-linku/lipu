@@ -5,7 +5,7 @@ import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async ({ url, locals }) => {
-	const query = url.searchParams.get("q")!;
+	const query = url.searchParams.get("q") ?? "";
 
 	const words = await getWords(locals.locale);
 	const results = searchWords(words, query);

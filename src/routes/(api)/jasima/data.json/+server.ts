@@ -1,13 +1,12 @@
 import { client } from "@kulupu-linku/sona/v2/client";
-import { json } from "@sveltejs/kit";
+import { error } from "@sveltejs/kit";
 
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async ({ fetch, setHeaders }) => {
-	const data = (await client({ fetch })
-		.jasima.$get()
-		.then((r) => r.json())) as unknown;
+	const response = await client({ fetch }).jasima.$get();
+	if (!response.ok) error(502, "Could not fetch jasima data");
 	setHeaders({ "Cache-Control": "s-maxage=31536000" });
 
-	return json(data);
+	return new Response(response.body, { headers: { "Content-Type": "application/json" } });
 };

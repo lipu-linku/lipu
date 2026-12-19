@@ -8,7 +8,7 @@ export const GET: RequestHandler = async ({ url }) => {
   <ShortName>lipu Linku</ShortName>
   <Description>Search lipu Linku, the toki pona dictionary</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="256" height="256" type="image/png">${logo}</Image>
+  <Image width="256" height="256" type="image/png">${new URL(logo, url.origin).href}</Image>
   <Url type="text/html" method="get" template="${url.origin}/?q={searchTerms}" />
   <Url type="application/x-suggestions+json" method="get" template="${url.origin}/suggestions.json?q={searchTerms}" />
   <Url type="application/opensearchdescription+xml" rel="self" template="${url.origin}/opensearch.xml" />
