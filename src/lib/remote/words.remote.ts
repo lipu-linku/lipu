@@ -10,9 +10,9 @@ export const getWords = query(localeSchema, async (locale) => {
 	const { fetch, locals } = getRequestEvent();
 	const localeId = locale ?? locals.locale;
 
-	return await client({ fetch })
-		.v2.words.$get({ query: { lang: localeId } })
-		.then((r) => r.json());
+	const res = await client({ fetch }).v2.words.$get({ query: { lang: localeId } });
+	if (!res.ok) error(502, "Could not fetch words");
+	return res.json();
 });
 
 export const getSandbox = query(localeSchema, async (locale) => {
@@ -20,9 +20,9 @@ export const getSandbox = query(localeSchema, async (locale) => {
 
 	const localeId = locale ?? locals.locale;
 
-	return await client({ fetch })
-		.v2.sandbox.words.$get({ query: { lang: localeId } })
-		.then((r) => r.json());
+	const res = await client({ fetch }).v2.sandbox.words.$get({ query: { lang: localeId } });
+	if (!res.ok) error(502, "Could not fetch sandbox words");
+	return res.json();
 });
 
 export const getWord = query.batch(
@@ -30,12 +30,25 @@ export const getWord = query.batch(
 		word: z.string(),
 		locale: localeSchema,
 	}),
-	async (_data) => {
-		const words = { ...(await getWords(_data[0].locale)), ...(await getSandbox(_data[0].locale)) };
+	async (data) => {
+		const { locale: defaultLocale } = getRequestEvent().locals;
+		const groups = Map.groupBy(data, ({ locale }) => locale ?? defaultLocale);
+		const dictionaries = new Map(
+			await Promise.all(
+				[...groups].map(async ([locale, requests]) => {
+					const words = await getWords(locale);
+					const needsSandbox = requests.some(({ word }) => !Object.hasOwn(words, word));
+					return [
+						locale,
+						needsSandbox ? { ...words, ...(await getSandbox(locale)) } : words,
+					] as const;
+				}),
+			),
+		);
 
-		return ({ word }) => {
-			const foundWord = words[word];
-			if (foundWord) return foundWord;
+		return ({ word, locale }) => {
+			const words = dictionaries.get(locale ?? defaultLocale)!;
+			if (Object.hasOwn(words, word)) return words[word];
 
 			const closest = Object.keys(words)
 				.map((key) => ({ key, distance: distance(key, word) }))
