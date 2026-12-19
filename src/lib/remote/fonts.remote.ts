@@ -1,5 +1,4 @@
 import { getRequestEvent, query } from "$app/server";
-import { env } from "$env/dynamic/private";
 import { entries } from "$lib/utils";
 import { client } from "@kulupu-linku/sona/v2/client";
 import { error } from "@sveltejs/kit";

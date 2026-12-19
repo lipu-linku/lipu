@@ -30,8 +30,8 @@ You can also join the Discord and talk to the maintainers!
 
 Requirements:
 
-- [Node.js](https://nodejs.org/) 22+ (v24 is recommended!)
-- [pnpm](https://pnpm.io/) v10
+- [Node.js](https://nodejs.org/) 22.19 or newer (v24 recommended)
+- [pnpm](https://pnpm.io/) v12 (see `packageManager` in `package.json` for the exact version)
 - A GitHub account (of course)
 
 1. [Fork](https://github.com/lipu-linku/lipu/fork) the repo.

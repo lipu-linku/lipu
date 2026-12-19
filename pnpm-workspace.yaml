@@ -3,4 +3,3 @@ allowBuilds:
   sharp: true
   workerd: true
   "@tailwindcss/oxide": true
-

@@ -128,12 +128,14 @@
 			{/each}
 		{/snippet}
 
-		{#snippet tooltip()}
+		{#snippet tooltip({ context })}
 			<Chart.Tooltip nameKey="usage" indicator="line">
 				{#snippet formatter({ item, value })}
 					{const dateLabel = $derived(
-						// @ts-expect-error
-						item.label?.toLocaleDateString(lang.current, { month: "long", year: "numeric" }),
+						context.tooltip.data?.date.toLocaleDateString(lang.current, {
+							month: "long",
+							year: "numeric",
+						}),
 					)}
 					<div
 						class="h-full w-1 shrink-0 rounded-xs border-3 border-(--color-border) bg-(--color-bg)"
@@ -145,9 +147,9 @@
 							<div class="font-medium">
 								{dateLabel}
 							</div>
-							<span class="text-muted-foreground"
-								>{config[usageToCategory(value as number)].label}</span
-							>
+							<span class="text-muted-foreground">
+								{config[usageToCategory(value as number)].label}
+							</span>
 						</div>
 						<span class="font-mono font-medium text-foreground tabular-nums">
 							{value}%

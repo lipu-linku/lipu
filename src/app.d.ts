@@ -3,9 +3,6 @@
 /// <reference types="vite-plugin-pwa/info" />
 /// <reference types="vite-plugin-pwa/pwa-assets" />
 
-import type { Fetcher, Service } from "@cloudflare/workers-types";
-import type { Words } from "@kulupu-linku/sona/v2";
-
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
 declare global {
@@ -18,15 +15,6 @@ declare global {
 		}
 		interface PageData {
 			locale: string;
-		}
-		interface Platform {
-			env: {
-				SONA_API: Service;
-				ASSETS: Fetcher;
-			};
-		}
-		interface PageState {
-			words?: Words;
 		}
 	}
 }
